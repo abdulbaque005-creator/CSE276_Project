@@ -19,13 +19,16 @@ echo "✅ Backend running locally."
 sleep 3
 
 echo "🌐 Creating Secure Internet Tunnel..."
+# Clean up old tunnel logs
+rm -f tunnel_url.txt
+
 # Create a secure tunnel so the world can reach the local backend
 # Use ServerAliveInterval to keep it from dropping
 ssh -o StrictHostKeyChecking=accept-new -o ServerAliveInterval=60 -R 80:localhost:8000 nokey@localhost.run > tunnel_url.txt 2>&1 &
 
 # Wait for tunnel to connect
 sleep 15
-URL=$(grep -o 'https://[^ ]*\.lhr\.life' tunnel_url.txt | head -n 1)
+URL=$(grep -o 'https://[^ ]*\.lhr\.life' tunnel_url.txt | tail -n 1)
 
 if [ -z "$URL" ]; then
     echo "❌ Failed to create internet tunnel. Please try running the script again in a minute."
