@@ -37,7 +37,7 @@ echo "🔄 Updating your GitHub Website..."
 
 cd ../frontend
 # Update app.js to point to the new live tunnel URL
-sed -i '' "s|const API = '.*';|const API = '$URL';|" app.js
+sed -i '' "s|const REMOTE_API = '.*';|const REMOTE_API = '$URL';|" app.js
 
 # Push to GitHub
 git add app.js

@@ -3,7 +3,15 @@
    ════════════════════════════════════════════════════ */
 
 // Firebase removed
-const API = 'https://64b64c08396730.lhr.life';
+// Remote tunnel URL (updated automatically by start_online.sh)
+const REMOTE_API = 'https://64b64c08396730.lhr.life';
+
+// Dynamically select backend: localhost when run locally, tunnel when on GitHub Pages
+const IS_LOCAL = window.location.hostname === 'localhost' || 
+                 window.location.hostname === '127.0.0.1' || 
+                 window.location.protocol === 'file:';
+
+const API = IS_LOCAL ? 'http://localhost:8000' : REMOTE_API;
 let queryMode = 'auto';
 let isLoading = false;
 let authToken = localStorage.getItem('documind_token') || null;
