@@ -4,7 +4,7 @@
 
 // Firebase removed
 // Remote tunnel URL (updated automatically by start_online.sh)
-const REMOTE_API = 'https://64b64c08396730.lhr.life';
+const REMOTE_API = 'https://37eaba4f2c92ac.lhr.life';
 
 // Dynamically select backend: localhost when run locally, tunnel when on GitHub Pages
 const IS_LOCAL = window.location.hostname === 'localhost' || 
